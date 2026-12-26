@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Владимир Рагушин — AI-прототипы и автоматизация</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111a2e;
+      --surface-2: #17233d;
+      --border: #253454;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; }
+    header {
+      background: linear-gradient(135deg, rgba(30,41,59,0.92), rgba(15,23,42,0.95));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 28px 24px;
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--accent); background: rgba(56,189,248,0.12);
+      border: 1px solid rgba(56,189,248,0.28); padding: 4px 10px; border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(24px, 3.6vw, 34px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .lead { color: var(--muted); font-size: 15px; max-width: 780px; margin-bottom: 18px; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      text-decoration: none; transition: transform .15s ease, border-color .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #4f46e5); color: #fff; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .kpis {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px;
+    }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    }
+    .kpi .num { font-size: 24px; font-weight: 800; color: var(--accent); }
+    .kpi .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .chip {
+      cursor: pointer; border: 1px solid var(--border); background: var(--surface);
+      color: var(--muted); padding: 7px 13px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    }
+    .chip.active { background: rgba(56,189,248,0.16); color: #fff; border-color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; display: flex; flex-direction: column; gap: 12px;
+      transition: border-color .15s ease;
+    }
+    .card:hover { border-color: rgba(56,189,248,0.5); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .tag {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+      padding: 4px 8px; border-radius: 6px; white-space: nowrap;
+    }
+    .tag-ai { background: rgba(129,140,248,0.18); color: #c7d2fe; }
+    .tag-auto { background: rgba(52,211,153,0.16); color: #6ee7b7; }
+    .tag-web { background: rgba(251,191,36,0.16); color: #fde68a; }
+    .card h2 { font-size: 18px; font-weight: 700; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .arch {
+      background: #0d1526; border: 1px solid #1e2d4a; border-radius: 10px; padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px; color: #bae6fd; overflow-x: auto;
+    }
+    .metrics { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      font-size: 12px; padding: 4px 9px; border-radius: 8px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+    }
+    .pill strong { color: var(--green); }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 6px; }
+    .stack { font-size: 12px; color: var(--muted); }
+    .repo-link { color: var(--accent); font-size: 13px; font-weight: 600; text-decoration: none; }
+    .repo-link:hover { text-decoration: underline; }
+    footer {
+      margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 13px; color: var(--muted);
+    }
+    @media (max-width: 780px) {
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+      .grid { grid-template-columns: 1fr; }
+      header { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">AI Product Builder &bull; Vibe Coding &bull; Automation</div>
+      <h1>Владимир Рагушин — Витрина проектов</h1>
+      <p class="lead">
+        Прикладные AI-прототипы, Telegram-боты, n8n-автоматизации, MCP-сервер и веб-отчёты, собранные с помощью
+        Cursor, Claude Code и Gemini API. Все проекты открыты на GitHub, покрыты автотестами и eval-проверками,
+        и просматриваются прямо в браузере без установки локальных файлов.
+      </p>
+      <div class="links">
+        <a class="btn btn-primary" href="https://comradr.github.io/novaskill-report/" target="_blank" rel="noopener">Интерактивный отчёт NovaSkill (Live)</a>
+        <a class="btn btn-ghost" href="https://github.com/comradr" target="_blank" rel="noopener">GitHub: github.com/comradr</a>
+        <a class="btn btn-ghost" href="https://t.me/hereatichhow" target="_blank" rel="noopener">Telegram: @hereatichhow</a>
+      </div>
+    </header>
+
+    <section class="kpis" aria-label="Ключевые показатели портфолио">
+      <div class="kpi"><div class="num">7</div><div class="lbl">Открытых прикладных проектов</div></div>
+      <div class="kpi"><div class="num">52 / 52</div><div class="lbl">AI evals пройдено (support-bot + RAG)</div></div>
+      <div class="kpi"><div class="num">100%</div><div class="lbl">Зелёный CI и автотесты в репозиториях</div></div>
+      <div class="kpi"><div class="num">0</div><div class="lbl">Установок требуется для просмотра</div></div>
+    </section>
+
+    <div class="filters" role="tablist" aria-label="Фильтр проектов">
+      <button class="chip active" data-filter="all">Все проекты (7)</button>
+      <button class="chip" data-filter="ai">AI-агенты и боты (4)</button>
+      <button class="chip" data-filter="auto">Автоматизация и MCP (2)</button>
+      <button class="chip" data-filter="web">Веб и интерактив (1)</button>
+    </div>
+
+    <main class="grid" id="grid">
+      <article class="card" data-cat="web">
+        <div class="card-top">
+          <h2>NovaSkill — Интерактивный дашборд отдела продаж</h2>
+          <span class="tag tag-web">Live Web</span>
+        </div>
+        <p>Адаптивный аналитический веб-отчёт (desktop + 360px mobile) для принятия решения о переходе с аутсорс-продаж на собственный штат. Работает без бэкенда и внешних библиотек.</p>
+        <div class="arch">Месяц (Июнь/Июль/Август) &rarr; Воронка (Тёплые/Горячие) &rarr; Калькулятор смены (SLA &le;15 мин) &rarr; Модалка вывода</div>
+        <div class="metrics">
+          <span class="pill"><strong>4</strong> рабочих интерактива</span>
+          <span class="pill"><strong>0</strong> JS-ошибок (Playwright QA)</span>
+          <span class="pill"><strong>360px</strong> адаптив</span>
+        </div>
+        <div class="card-foot">
+          <span class="stack">HTML / CSS / Vanilla JS &bull; GitHub Pages</span>
+          <a class="repo-link" href="https://comradr.github.io/novaskill-report/" target="_blank" rel="noopener">Открыть Live &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="ai">
+        <div class="card-top">
+          <h2>support-bot — Telegram-бот 1-й линии поддержки</h2>
+          <span class="tag tag-ai">AI Bot</span>
+        </div>
+        <p>Прикладной бот поддержки на Gemini API и aiogram 3: ищет ответы по локальной базе знаний (BM25), применяет политику эскалации на оператора и защищён от prompt injection.</p>
+        <div class="arch">User TG &rarr; Injection Guard &rarr; BM25 KB Search &rarr; Gemini API &rarr; Ответ / Эскалация</div>
+        <div class="metrics">
+          <span class="pill"><strong>32/32</strong> evals</span>
+          <span class="pill"><strong>13</strong> тестов</span>
+          <span class="pill"><strong>CI</strong> green</span>
+        </div>
+        <div class="card-foot">
+          <span class="stack">Python &bull; aiogram 3 &bull; Gemini API &bull; BM25</span>
+          <a class="repo-link" href="https://github.com/comradr/support-bot" target="_blank" rel="noopener">Смотреть код и README &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="auto">
+        <div class="card-top">
+          <h2>n8n-business-workflows — Автоматизация процессов</h2>
+          <span class="tag tag-auto">No-Code / n8n</span>
+        </div>
+        <p>Три готовых JSON-сценария n8n для малого бизнеса: квалификация лидов в Bitrix24/amoCRM + Telegram, еженедельная сводка отзывов и разбор созвонов в задачи — со структурным и security-валидатором.</p>
+        <div class="arch">Webhook / Form &rarr; LLM-классификация &rarr; Bitrix24 / amoCRM &rarr; Уведомление в Telegram</div>
+        <div class="metrics">
+          <span class="pill"><strong>3</strong> готовых workflow</span>
+          <span class="pill"><strong>5</strong> автотестов</span>
+          <span class="pill"><strong>Security</strong> валидатор</span>
+        </div>
+        <div class="card-foot">
+          <span class="stack">n8n JSON &bull; Bitrix24 / amoCRM &bull; Telegram API</span>
+          <a class="repo-link" href="https://github.com/comradr/n8n-business-workflows" target="_blank" rel="noopener">Смотреть сценарии &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="auto">
+        <div class="card-top">
+          <h2>mcp-ops-server — MCP-сервер для ИИ-агентов</h2>
+          <span class="tag tag-auto">MCP / Ops</span>
+        </div>
+        <p>Сервер протокола Model Context Protocol (stdio JSON-RPC 2.0), подключающий ИИ-ассистентов к операционным задачам: сверка CSV-накладных (1С/склад), поиск по регламентам и черновики тикетов с защитой от path traversal.</p>
+        <div class="arch">AI Agent &harr; stdio JSON-RPC 2.0 &harr; CSV Сверка / Поиск регламентов / Черновики тикетов</div>
+        <div class="metrics">
+          <span class="pill"><strong>7</strong> автотестов</span>
+          <span class="pill"><strong>Path-traversal</strong> защита</span>
+          <span class="pill"><strong>CI</strong> green</span>
+        </div>
+        <div class="card-foot">
+          <span class="stack">MCP JSON-RPC 2.0 &bull; Python &bull; CSV Ops</span>
+          <a class="repo-link" href="https://github.com/comradr/mcp-ops-server" target="_blank" rel="noopener">Смотреть репозиторий &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="ai">
+        <div class="card-top">
+          <h2>doc-rag-assistant — Локальный RAG по документам</h2>
+          <span class="tag tag-ai">RAG / Search</span>
+        </div>
+        <p>Локальный поисковый ассистент по корпоративным документам (MD/TXT/PDF) с гибридным поиском (BM25 + 3-граммы) и обязательными цитатами источников, без выдумывания фактов.</p>
+        <div class="arch">MD / TXT / PDF &rarr; Чанкинг &rarr; Гибрид (BM25 + 3-gram) &rarr; Ответ с точными цитатами</div>
+        <div class="metrics">
+          <span class="pill"><strong>20/20</strong> evals</span>
+          <span class="pill"><strong>0</strong> галлюцинаций</span>
+          <span class="pill"><strong>CI</strong> green</span>
+        </div>
+        <div class="card-foot">
+          <span class="stack">Python &bull; Hybrid RAG &bull; Eval Suite</span>
+          <a class="repo-link" href="https://github.com/comradr/doc-rag-assistant" target="_blank" rel="noopener">Смотреть репозиторий &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="ai">
+        <div class="card-top">
+          <h2>Omega — Agent Skill для проектирования ИИ-агентов</h2>
+          <span class="tag tag-ai">Prompt Eval</span>
+        </div>
+        <p>Методология и валидатор для проектирования промпт-систем и ИИ-агентов со слепыми A/B-оценками качества ответов и автоматической проверкой в CI.</p>
+        <div class="arch">Prompt Spec &rarr; Валидатор структуры &rarr; Слепой A/B-прогон &rarr; Отчёт метрик</div>
+        <div class="metrics">
+          <span class="pill"><strong>Blind A/B</strong> оценки</span>
+          <span class="pill"><strong>EN</strong> документация</span>
+          <span class="pill"><strong>CI</strong> green</span>
+        </div>
+        <div class="card-foot">
+          <span class="stack">Prompt Engineering &bull; Evals &bull; GitHub Actions</span>
+          <a class="repo-link" href="https://github.com/comradr/Omega" target="_blank" rel="noopener">Смотреть репозиторий &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="ai">
+        <div class="card-top">
+          <h2>Teach («Планя») — Android-планировщик на Gemini API</h2>
+          <span class="tag tag-ai">Mobile Prototype</span>
+        </div>
+        <p>Прототип Android-приложения для планирования учебных и рабочих задач с ИИ-помощником на Gemini API, локальной базой Room, экспортом в PDF/RTF и автоматической сборкой APK в GitHub Actions.</p>
+        <div class="arch">Android UI &rarr; Room DB &rarr; Gemini API &rarr; Экспорт PDF / RTF &rarr; CI APK Build</div>
+        <div class="metrics">
+          <span class="pill"><strong>PDF / RTF</strong> экспорт</span>
+          <span class="pill"><strong>APK</strong> сборка в CI</span>
+        </div>
+        <div class="card-foot">
+          <span class="stack">Kotlin / Android &bull; Room &bull; Gemini API</span>
+          <a class="repo-link" href="https://github.com/comradr/Teach" target="_blank" rel="noopener">Смотреть репозиторий &rarr;</a>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <span>Владимир Рагушин &bull; МСК (UTC+3) &bull; Самозанятый</span>
+      <span>Сделано с помощью AI-вайбкодинга (Cursor / Claude Code)</span>
+    </footer>
+  </div>
+
+  <script>
+    const chips = document.querySelectorAll('.chip');
+    const cards = document.querySelectorAll('.card');
+    chips.forEach(btn => {
+      btn.addEventListener('click', () => {
+        chips.forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        cards.forEach(card => {
+          card.style.display = (f === 'all' || card.dataset.cat === f) ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
